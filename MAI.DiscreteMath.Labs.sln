@@ -25,6 +25,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Sandbox.101", "Sandbox\Sand
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Sandbox.Additional", "Sandbox\Sandbox.Additional\Sandbox.Additional.vcxproj", "{46335866-1F99-48CF-A173-204FF7313FCB}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "allocator_basics_demo", "allocator_basics_demo\allocator_basics_demo.vcxproj", "{225C5BD8-E4F5-4F12-8034-9DFD4671380D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -105,6 +107,14 @@ Global
 		{46335866-1F99-48CF-A173-204FF7313FCB}.Release|x64.Build.0 = Release|x64
 		{46335866-1F99-48CF-A173-204FF7313FCB}.Release|x86.ActiveCfg = Release|Win32
 		{46335866-1F99-48CF-A173-204FF7313FCB}.Release|x86.Build.0 = Release|Win32
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Debug|x64.ActiveCfg = Debug|x64
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Debug|x64.Build.0 = Debug|x64
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Debug|x86.ActiveCfg = Debug|Win32
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Debug|x86.Build.0 = Debug|Win32
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Release|x64.ActiveCfg = Release|x64
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Release|x64.Build.0 = Release|x64
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Release|x86.ActiveCfg = Release|Win32
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -119,6 +129,7 @@ Global
 		{927BDBA3-0D9F-4A96-BAF0-4E8C35CFC7CF} = {9CCA9C9F-C58C-425B-B84F-5B9C85166472}
 		{024D6F63-2473-4E06-9C4C-1DFAEB629A29} = {9CCA9C9F-C58C-425B-B84F-5B9C85166472}
 		{46335866-1F99-48CF-A173-204FF7313FCB} = {9CCA9C9F-C58C-425B-B84F-5B9C85166472}
+		{225C5BD8-E4F5-4F12-8034-9DFD4671380D} = {9CCA9C9F-C58C-425B-B84F-5B9C85166472}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4369F947-C95E-4EB0-8AAE-926A9AA0B915}
