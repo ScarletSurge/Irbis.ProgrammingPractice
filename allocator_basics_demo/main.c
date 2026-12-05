@@ -411,17 +411,20 @@ static void allocator_sorted_list_deallocate(
         return;
     }
 
+    blck = (void *)((char *)blck - get_occupied_block_meta_size());
+    current = *get_sorted_list_allocator_first_block_addr_addr(cntxt);
+    
     if (*get_occupied_block_owning_allocator(blck) != cntxt)
     {
         return;
     }
 
-    blck = (void *)((char *)blck - get_occupied_block_meta_size());
-    current = *get_sorted_list_allocator_first_block_addr_addr(cntxt);
-    
     while (current != NULL)
     {
         if (current > blck)
+        {
+            break;
+        }
 
         previous = current;
         current = *get_ancillary_block_next_block_addr_addr(current);
@@ -504,12 +507,10 @@ int main()
     //return macro_brackets_demo();
 
     allocator_context cntxt, cntxt2;
-    allocator_block demo = 0x1;
-    size_t block_idx;
-    size_t block_size;
+    allocator_block block_to_deallocate_address;
+    size_t block_idx, block_size, iteration;
     allocator_block allocated_blocks[MAX_BLOCKS_COUNT];
     size_t allocated_blocks_count = 0;
-    size_t block_id = 0;
 
     // {-50...100} -> {0..150}
     // 
@@ -530,17 +531,17 @@ int main()
     srand((unsigned)time(NULL));
     memset(allocated_blocks, 0, sizeof(allocator_block) * MAX_BLOCKS_COUNT);
 
-    allocator_init(NULL, &cntxt, allocator_sorted_list_allocate, allocator_sorted_list_deallocate, 2000, ALLOCATOR_FIT_MODE_FIRST);
+    allocator_init(NULL, &cntxt, allocator_sorted_list_allocate, allocator_sorted_list_deallocate, 5267, ALLOCATOR_FIT_MODE_FIRST);
     //allocator_init(cntxt, &cntxt2, allocator_sorted_list_allocate, //allocator_sorted_list_deallocate, 1600, ALLOCATOR_FIT_MODE_BEST);
     //void *allocated_block = (char *)cntxt2 + get_sorted_list_allocator_meta_size() + get_occupied_block_meta_size();
 
-    printf("DUMP AFTER ITERATION #%zu:\n\t|", block_id);
+    printf("ALLOCATOR INITIAL STATE DUMP:\n\t|");
     allocator_dump(cntxt, block_dump_callback_demo);
     printf("\n");
 
-    for (block_id = 1; block_id <= 10; ++block_id)
+    for (iteration = 1; iteration <= 10'000; ++iteration)
     {
-        printf("BLOCK ID = %06zu: ", block_id);
+        printf("ITERATION #%06zu: ", iteration);
         switch (rand() % 2)
         {
         case 0: // allocate
@@ -567,18 +568,44 @@ int main()
             }
             else
             {
-                if (allocator_free(cntxt, allocated_blocks + (block_idx = rand() % allocated_blocks_count)) == 0)
+                block_to_deallocate_address = allocated_blocks[block_idx = rand() % allocated_blocks_count];
+                if (allocator_free(cntxt, allocated_blocks + block_idx) == 0)
                 {
-                    printf("DEALLOCATED BLOCK (IDX = %zu) BY ADDRESS == 0xHZ((9(9\n", block_idx);
+                    printf("DEALLOCATED BLOCK (IDX = %zu) BY ADDRESS == 0x%p\n", block_idx, block_to_deallocate_address);
                 }
                 else
                 {
-                    // TODO: ?!
+                    printf("BLOCK (IDX = %zu) BY ADDRESS == 0x%p\n", block_idx, block_to_deallocate_address);
                 }
+
+                memcpy(allocated_blocks + block_idx, allocated_blocks + block_idx + 1, sizeof(allocator_block) * (allocated_blocks_count - block_idx - 1));
+                --allocated_blocks_count;
             }
             break;
         }
-        printf("DUMP AFTER ITERATION #%zu:\n\t|", block_id);
+
+        printf("DUMP AFTER ITERATION #%zu:\n\t|", iteration);
+        allocator_dump(cntxt, block_dump_callback_demo);
+        printf("\n");
+    }
+
+    printf("DEALLOCATION OF ALL LEFT BLOCKS:\n");
+    while (allocated_blocks_count != 0)
+    {
+        block_to_deallocate_address = allocated_blocks[block_idx = rand() % allocated_blocks_count];
+        if (allocator_free(cntxt, allocated_blocks + block_idx) == 0)
+        {
+            printf("DEALLOCATED BLOCK (IDX = %zu) BY ADDRESS == 0x%p\n", block_idx, block_to_deallocate_address);
+        }
+        else
+        {
+            printf("BLOCK (IDX = %zu) BY ADDRESS == 0x%p\n", block_idx, block_to_deallocate_address);
+        }
+
+        memcpy(allocated_blocks + block_idx, allocated_blocks + block_idx + 1, sizeof(allocator_block) *(allocated_blocks_count - block_idx - 1));
+        --allocated_blocks_count;
+
+        printf("DUMP AFTER DEALLOCATION:\n\t|");
         allocator_dump(cntxt, block_dump_callback_demo);
         printf("\n");
     }
